@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&amp;family=Space+Grotesk:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error-container": "#93000a",
+                      "background": "#121414",
+                      "on-secondary-container": "#6e5700",
+                      "primary-fixed-dim": "#c9c6c5",
+                      "on-primary-container": "#7b7979",
+                      "inverse-primary": "#5f5e5e",
+                      "outline": "#8e9192",
+                      "error": "#ffb4ab",
+                      "on-error-container": "#ffdad6",
+                      "on-primary-fixed": "#1c1b1b",
+                      "tertiary-container": "#0a0a0a",
+                      "secondary-fixed-dim": "#f1c100",
+                      "on-surface-variant": "#c4c7c7",
+                      "on-surface": "#e2e2e2",
+                      "primary-container": "#0a0a0a",
+                      "on-background": "#e2e2e2",
+                      "surface-container-high": "#282a2b",
+                      "surface-tint": "#c9c6c5",
+                      "secondary": "#ffecc0",
+                      "on-secondary": "#3d2f00",
+                      "on-secondary-fixed-variant": "#584400",
+                      "outline-variant": "#444748",
+                      "surface-variant": "#333535",
+                      "secondary-container": "#fecb00",
+                      "on-tertiary-fixed": "#1c1b1b",
+                      "on-error": "#690005",
+                      "on-secondary-fixed": "#241a00",
+                      "surface-container": "#1e2020",
+                      "surface-container-lowest": "#0c0f0f",
+                      "on-primary-fixed-variant": "#474646",
+                      "tertiary-fixed-dim": "#c8c6c5",
+                      "inverse-surface": "#e2e2e2",
+                      "primary-fixed": "#e5e2e1",
+                      "on-tertiary-container": "#7a7979",
+                      "on-primary": "#313030",
+                      "secondary-fixed": "#ffe08b",
+                      "tertiary-fixed": "#e5e2e1",
+                      "surface": "#121414",
+                      "on-tertiary": "#313030",
+                      "surface-dim": "#121414",
+                      "inverse-on-surface": "#2f3131",
+                      "surface-container-highest": "#333535",
+                      "on-tertiary-fixed-variant": "#474746",
+                      "primary": "#c9c6c5",
+                      "surface-container-low": "#1a1c1c",
+                      "tertiary": "#c8c6c5",
+                      "surface-bright": "#37393a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "stack-lg": "32px",
+                      "stack-sm": "8px",
+                      "container-max": "1280px",
+                      "section-padding": "120px",
+                      "gutter": "32px",
+                      "stack-md": "16px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Inter"],
+                      "label-caps": ["Space Grotesk"],
+                      "headline-xl": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                      "label-caps": ["14px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                      "headline-xl": ["80px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+              },
+              "animation": {
+                "fade-in-up": "fadeInUp 0.8s ease-out forwards",
+                "reveal": "reveal 1s cubic-bezier(0.77, 0, 0.175, 1) forwards"
+              },
+              "keyframes": {
+                "fadeInUp": {
+                  "0%": { opacity: "0", transform: "translateY(20px)" },
+                  "100%": { opacity: "1", transform: "translateY(0)" }
+                }
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .glow-gold:hover {
+            box-shadow: 0 0 20px rgba(254, 203, 0, 0.25);
+        }
+        .reveal-on-scroll {
+            opacity: 0;
+        }
+        .reveal-on-scroll.active {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-auto-rows: 10px;
+        }
+        .portfolio-item-large { grid-row: span 45; }
+        .portfolio-item-small { grid-row: span 30; }
+        .portfolio-item-medium { grid-row: span 38; }
+
+        /* Smooth reveal for sections */
+        .animate-delay-100 { animation-delay: 100ms; }
+        .animate-delay-200 { animation-delay: 200ms; }
+        .animate-delay-300 { animation-delay: 300ms; }
+        
+        .testimonial-grid::-webkit-scrollbar {
+            height: 4px;
+        }
+        .testimonial-grid::-webkit-scrollbar-thumb {
+            background: #fecb00;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-secondary-container selection:text-on-secondary-fixed scroll-smooth">
+<!-- TopNavBar (Shared Component COMPONENTS_4) -->
+<nav class="fixed top-0 w-full z-50 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800 font-inter antialiased tracking-tight">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-7xl mx-auto">
+<div class="text-xl font-black text-white tracking-tighter">IKEZUE_DEV</div>
+<div class="hidden md:flex items-center gap-stack-lg">
+<a class="text-yellow-400 font-medium border-b border-yellow-400 pb-1 hover:text-yellow-400 transition-colors duration-200" href="#work">Work</a>
+<a class="text-zinc-400 font-medium hover:text-yellow-400 transition-colors duration-200" href="#services">Services</a>
+<a class="text-zinc-400 font-medium hover:text-yellow-400 transition-colors duration-200" href="#why-me">Strengths</a>
+<a class="text-zinc-400 font-medium hover:text-yellow-400 transition-colors duration-200" href="#skills">Skills</a>
+<a class="text-zinc-400 font-medium hover:text-yellow-400 transition-colors duration-200" href="#testimonials">Reviews</a>
+<a class="text-zinc-400 font-medium hover:text-yellow-400 transition-colors duration-200" href="#contact">Contact</a>
+</div>
+<button class="bg-secondary-container text-on-secondary-fixed px-stack-md py-stack-sm font-label-caps active:scale-95 transition-transform">
+            Hire Me
+        </button>
+</div>
+</nav>
+<main class="pt-24">
+<!-- Hero Section -->
+<section class="max-w-7xl mx-auto px-8 py-section-padding grid md:grid-cols-2 gap-stack-lg items-center animate-fade-in-up">
+<div>
+<span class="font-label-caps text-secondary-container mb-stack-md block">LAGOS • LONDON • GLOBAL</span>
+<h1 class="font-headline-xl text-white mb-stack-md">Ikezue chibuike Daniel</h1>
+<p class="font-body-lg text-on-surface-variant max-w-lg mb-stack-lg">
+                Multi-disciplinary expert bridging the gap between technical development and high-end visual design. Crafting digital products with surgical precision.
+            </p>
+<div class="flex gap-stack-md">
+<button class="bg-secondary-container text-on-secondary-fixed px-8 py-4 font-label-caps active:scale-95 transition-transform glow-gold">
+                    VIEW PROJECTS
+                </button>
+<button class="border border-secondary-container text-secondary-container px-8 py-4 font-label-caps active:scale-95 transition-transform hover:bg-secondary-container/10">
+                    DOWNLOAD CV
+                </button>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute -inset-4 bg-secondary-container/10 blur-2xl rounded-full group-hover:bg-secondary-container/20 transition-all duration-700"></div>
+<img alt="Ikezue chibuike Daniel portrait" class="relative w-full aspect-square object-cover border border-zinc-800 grayscale hover:grayscale-0 transition-all duration-500 rounded-lg" data-alt="Professional studio portrait of a man with a confident expression, sharp attire, dark background, dramatic side lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWC6sZNN-9Ccvd0R9rVT0drYIMxc3_RCpZHdgT_p9QI7FXh_KmQDJMHMV1Vm7HZiuBAj5ElvGH6jzGsJ5jkAEEnR3OuVZpj5KB1NlIQkBGD7NdgU-U5CF-ccz03eOz0HFObAk1UBnjZtWMX3ubVqFSq2xXTaVs6ctHul_7w9vqwrq0rR5bxWfSJmazkw0AnRzTPW6Bh3pAOIKM5z6ef66kfy5iY3OBcDPa6dQJiReLzO_UiEuTkUV9EklXosTjCctxw1mBb4R1M658"/>
+</div>
+</section>
+<!-- Why I'm the Best Section -->
+<section class="py-section-padding bg-zinc-950/50 reveal-on-scroll" id="why-me">
+<div class="max-w-7xl mx-auto px-8">
+<div class="text-center mb-16">
+<span class="font-label-caps text-secondary-container mb-stack-sm block">CORE STRENGTHS</span>
+<h2 class="font-headline-lg text-white">Why I'm the Best</h2>
+</div>
+<div class="grid md:grid-cols-4 gap-8">
+<div class="p-8 border border-zinc-800 bg-surface-container group hover:border-secondary-container transition-all duration-300 hover:-translate-y-2">
+<span class="material-symbols-outlined text-4xl text-secondary-container mb-6" data-icon="precision_manufacturing">precision_manufacturing</span>
+<h3 class="font-label-caps text-white text-lg mb-4">Precision Engineering</h3>
+<p class="text-sm text-on-surface-variant">Every line of code is optimized for maximum performance and future-proof scalability.</p>
+</div>
+<div class="p-8 border border-zinc-800 bg-surface-container group hover:border-secondary-container transition-all duration-300 hover:-translate-y-2">
+<span class="material-symbols-outlined text-4xl text-secondary-container mb-6" data-icon="auto_awesome">auto_awesome</span>
+<h3 class="font-label-caps text-white text-lg mb-4">Creative Excellence</h3>
+<p class="text-sm text-on-surface-variant">Visual designs that aren't just pretty, but strategically crafted to drive user engagement.</p>
+</div>
+<div class="p-8 border border-zinc-800 bg-surface-container group hover:border-secondary-container transition-all duration-300 hover:-translate-y-2">
+<span class="material-symbols-outlined text-4xl text-secondary-container mb-6" data-icon="layers">layers</span>
+<h3 class="font-label-caps text-white text-lg mb-4">Full-Stack Mastery</h3>
+<p class="text-sm text-on-surface-variant">Deep expertise across the entire stack, from database architecture to complex UI interactions.</p>
+</div>
+<div class="p-8 border border-zinc-800 bg-surface-container group hover:border-secondary-container transition-all duration-300 hover:-translate-y-2">
+<span class="material-symbols-outlined text-4xl text-secondary-container mb-6" data-icon="architecture">architecture</span>
+<h3 class="font-label-caps text-white text-lg mb-4">Strategic Design</h3>
+<p class="text-sm text-on-surface-variant">User-centric design methodologies that solve real business problems and enhance UX.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Section -->
+<section class="bg-surface-container-lowest py-section-padding reveal-on-scroll" id="services">
+<div class="max-w-7xl mx-auto px-8">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-stack-md">
+<div>
+<span class="font-label-caps text-secondary-container mb-stack-sm block">EXPERT SERVICES</span>
+<h2 class="font-headline-lg text-white">How I help your brand.</h2>
+</div>
+<p class="font-body-md text-zinc-500 max-w-sm">Specialized in creating seamless digital experiences from initial concept to final deployment.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<!-- Service Card 1 -->
+<div class="bg-surface-container border border-zinc-800 p-8 group hover:border-secondary-container transition-all duration-300 hover:shadow-xl">
+<span class="material-symbols-outlined text-4xl text-secondary-container mb-6" data-icon="code">code</span>
+<h3 class="font-headline-md text-white mb-4">Web Development</h3>
+<p class="font-body-md text-on-surface-variant mb-8">Building performant, scalable applications using modern stacks like React, Next.js, and Node.</p>
+<ul class="space-y-2 text-zinc-500 font-label-caps text-xs">
+<li>• CLEAN CODE ARCHITECTURE</li>
+<li>• API INTEGRATIONS</li>
+<li>• PERFORMANCE OPTIMIZATION</li>
+</ul>
+</div>
+<!-- Service Card 2 -->
+<div class="bg-surface-container border border-zinc-800 p-8 group hover:border-secondary-container transition-all duration-300 hover:shadow-xl">
+<span class="material-symbols-outlined text-4xl text-secondary-container mb-6" data-icon="palette">palette</span>
+<h3 class="font-headline-md text-white mb-4">Graphic Design</h3>
+<p class="font-body-md text-on-surface-variant mb-8">Crafting iconic visual identities and marketing materials that resonate with your target audience.</p>
+<ul class="space-y-2 text-zinc-500 font-label-caps text-xs">
+<li>• LOGO &amp; BRANDING</li>
+<li>• TYPOGRAPHY SYSTEMS</li>
+<li>• PRINT COLLATERAL</li>
+</ul>
+</div>
+<!-- Service Card 3 -->
+<div class="bg-surface-container border border-zinc-800 p-8 group hover:border-secondary-container transition-all duration-300 hover:shadow-xl">
+<span class="material-symbols-outlined text-4xl text-secondary-container mb-6" data-icon="web">web</span>
+<h3 class="font-headline-md text-white mb-4">Web Design</h3>
+<p class="font-body-md text-on-surface-variant mb-8">Designing intuitive user interfaces focused on accessibility and psychological user patterns.</p>
+<ul class="space-y-2 text-zinc-500 font-label-caps text-xs">
+<li>• UI/UX STRATEGY</li>
+<li>• PROTOTYPING</li>
+<li>• RESPONSIVE SYSTEMS</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Portfolio Masonry Section (Expanded to 10 Projects) -->
+<section class="py-section-padding reveal-on-scroll" id="work">
+<div class="max-w-7xl mx-auto px-8">
+<div class="text-center mb-16">
+<span class="font-label-caps text-secondary-container mb-stack-sm block">PORTFOLIO</span>
+<h2 class="font-headline-lg text-white">Selected Works</h2>
+</div>
+<div class="masonry-grid gap-6">
+<!-- 1 -->
+<div class="portfolio-item-large group relative overflow-hidden border border-zinc-800">
+<img alt="Neural Interface" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale hover:grayscale-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2P0fnSDnEX0wGtWfsDUjwzZcJG2Fgrvg1mYSwitYXF_rpG0qbu2t7xDfxQwKCXhYpAkdLULQ1vEW3vT-UOUm9JFWEKe4UDUVyu9_LNgvL0EfyEXAaI-CQp0SXGe3-nAExgh0jV0_XIjRZbPJN3RIvkYINJrCm1L1LR3G5JFgnkEIxAUBhba33EIxF_NqJviPoGiPGywnHcigewu6aIbBKdjIFXr0ABwP17Evlu5vjjn0_gLfcdHeHehRiKfZFCqf3vMqCxuNe2RJ_"/>
+<div class="absolute inset-0 bg-zinc-950/80 flex flex-col justify-end p-8 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+<span class="font-label-caps text-secondary-container text-xs mb-2">WEB DESIGN</span>
+<h4 class="font-headline-md text-white text-xl">Neural Interface App</h4>
+</div>
+</div>
+<!-- 2 -->
+<div class="portfolio-item-small group relative overflow-hidden border border-zinc-800">
+<img alt="Onyx Studio" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale hover:grayscale-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnOXSQ77IX-ivUois1KWKK3tzGj0ZndD0xz5eQlgwH2rPFj4SP6QmK4t_dvHodEIgtarf223lBUe1EtbF-QgqFThvA1Azex9EZJ84Xee2aHdDzHevOIGNcMTzxQYibR-k1xHzXrNJVIG1qveZz8LZeTwVP0tjeFcFuBYNr8bZur0G7FHzc_dg9Pb0U76ov2wqluTEDPjaWMeb2XuCaVvJcGnX9t_QkX4QXUWLP-Lh8uNmtrRHLqaxhnpH8JfEO3nDYAQsQ4toWZ8Dr"/>
+<div class="absolute inset-0 bg-zinc-950/80 flex flex-col justify-end p-8 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+<span class="font-label-caps text-secondary-container text-xs mb-2">BRANDING</span>
+<h4 class="font-headline-md text-white text-xl">Onyx Studio</h4>
+</div>
+</div>
+<!-- 3 -->
+<div class="portfolio-item-medium group relative overflow-hidden border border-zinc-800">
+<img alt="Fintech" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale hover:grayscale-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdQVIW8ipu2VvFcDZa0gTs6ofDK64SEVw0erELo3pTe5oAVhsqlbDfCfIJQEq9Wu1TTKHmWZXImzPICMjge4_DqyOETpu0rG8eiQ3upDnuxQ78cH5emSTAD8dVSJ_DLOHFG28RM9wZetv1VOSNTNsv879Qi2BhfXbDsgYHfeVa5CQhR7ipQRz_ofEGlkiP6LiZNgRuHgX540oSkxDHwvVIKfuv_i7ALky_kIpIYnaZLJ_GFvF3wwpioendJWkGbP4iwO9Y-gWkAjJi"/>
+<div class="absolute inset-0 bg-zinc-950/80 flex flex-col justify-end p-8 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+<span class="font-label-caps text-secondary-container text-xs mb-2">DEVELOPMENT</span>
+<h4 class="font-headline-md text-white text-xl">Fintech Dashboard</h4>
+</div>
+</div>
+<!-- 4 -->
+<div class="portfolio-item-small group relative overflow-hidden border border-zinc-800">
+<img alt="Bauhaus" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale hover:grayscale-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkDjNXyqeHGFbFl77JuSwZuJ2nOdJBXpilcusWYDW-nm6pygn4_ImpRrJ7ZakG9WGq4poPvgwlHwfANvQw4keDolcyItVH6vmLNlil-oprxyAVzYqQyPmIpVVi-pEbfFVmKzdToJMocYhfSVcbUYY368qhBOW5UHJxx3PYoFmteAmfJ75K-b2Zr_h6VYNxG7Ao9MVU0SzOjW0v5sTggp88OC4Ko8YxmDV_fGmCyK5pXaCdSQfHtiWGxX5fJyAvVmsFXPzUpeT2VSLU"/>
+<div class="absolute inset-0 bg-zinc-950/80 flex flex-col justify-end p-8 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+<span class="font-label-caps text-secondary-container text-xs mb-2">GRAPHIC</span>
+<h4 class="font-headline-md text-white text-xl">Bauhaus Series</h4>
+</div>
+</div>
+<!-- 5 -->
+<div class="portfolio-item-medium group relative overflow-hidden border border-zinc-800">
+<img alt="Crypto Wallet" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale hover:grayscale-0" data-alt="Abstract crypto wallet interface with golden glowing lines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB075tJRXoXIJL_z9ISBWcPXKLB5fDIqt_LhAJkVZAsEKSbcOKwkHZUGqfGLFcFtY03yJugEoiw2ciBLsTvu5V7Z_xQCAn-oc048QLpji2Vb1Bzq6vspr5Ey47Cp_HLN3WeOwIFrKekw4WfeDHfNUm1JD8i6-8OoAUOzv4rDASKTX0oYDgjyaCieSvEQPjIlF6Z84OfXFaaVRIk543c1QQnWqU_WsL9Q9XKZkX1dm8s1pxIjtUz6NOLFFjNGRIdG1duqvhbFVLxDC0z"/>
+<div class="absolute inset-0 bg-zinc-950/80 flex flex-col justify-end p-8 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+<span class="font-label-caps text-secondary-container text-xs mb-2">BLOCKCHAIN</span>
+<h4 class="font-headline-md text-white text-xl">Lumina Wallet</h4>
+</div>
+</div>
+<!-- 6 -->
+<div class="portfolio-item-large group relative overflow-hidden border border-zinc-800">
+<img alt="Architecture Website" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale hover:grayscale-0" data-alt="Sleek architecture website design on high-res monitor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_w4RBi5cMvfpnjneMNr-BmSPa4JQukKZ2yFD00gL20TAoIE7nX6A5tAmTToaHWWCb7u-vKKNo24JD47CP8eJmBbMThTyHqY9P5CEBG_235roPhQQn58CZjRpYxSKhZekc8cIfYB4vWahTzk3kZzAR9EKMyRpTT2nS8eDlC92eUoO6gomMUx9uk8LUejLkPQ5cLX5Fzr4Gl5TS45K-wSoBwqG2bSoFlHipgQE30icglx5pxkMPX83Vmkj0egzAzAMOGi0onE9i-riI"/>
+<div class="absolute inset-0 bg-zinc-950/80 flex flex-col justify-end p-8 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+<span class="font-label-caps text-secondary-container text-xs mb-2">UX/UI</span>
+<h4 class="font-headline-md text-white text-xl">ArchViz Portal</h4>
+</div>
+</div>
+<!-- 7 -->
+<div class="portfolio-item-small group relative overflow-hidden border border-zinc-800">
+<img alt="Mobile App" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale hover:grayscale-0" data-alt="Food delivery app UI prototype" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtzo-HYbZGJIXeE52_V3tCf-y3m1x7ZUolPf0Ufz7Isu5Y-XP8IoiNKihHJFRnlzrpaYp5Pd_qGj8s1eI1Reg_ZIf2AyBiBJ6ppyP8_x8MyHEEe7UG0mjtq8ugX1myKlw0QvmFlwiAyAXePBPn6h49ohZD-zd6wd07t4wpQqfLwvAWr9YZCQZ4pCqoK_ig0SRUipkNqa_jrrqSfKbB67IyZjTKyAmZSfI5p_FT33l9ejlMT6s1rx4zimwb6Z_sNunnvzbUPt-sHTva"/>
+<div class="absolute inset-0 bg-zinc-950/80 flex flex-col justify-end p-8 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+<span class="font-label-caps text-secondary-container text-xs mb-2">MOBILE</span>
+<h4 class="font-headline-md text-white text-xl">QuickBite UI</h4>
+</div>
+</div>
+<!-- 8 -->
+<div class="portfolio-item-medium group relative overflow-hidden border border-zinc-800">
+<img alt="Fashion Brand" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale hover:grayscale-0" data-alt="High-end fashion e-commerce layout" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3vHMG30ob5kv0tRBPffncGFIkS37nt2sp1vmi_Fn-Z-5uRKrpQ89MK_ci-JfRb2mQuc-ToyX7c6vjzXNNG0MmZfmI8HQ7YhqlDkTcTAeUH9K9EKPv1Swq-TvV4JMp40AooxIl1823tkKJewV2GwODuPbX23HQgEoK65QfIpqCMZPtL0LlPHou2XDpM_hZ3qN8Sx-AibRUDD0WoLivgbTZ35cwcK7NZFpNFSFeoO0ZSL7AsrsNLgURzglmDXCNaCTa4_KtK0PmZuVF"/>
+<div class="absolute inset-0 bg-zinc-950/80 flex flex-col justify-end p-8 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+<span class="font-label-caps text-secondary-container text-xs mb-2">ECOMMERCE</span>
+<h4 class="font-headline-md text-white text-xl">Vogue Archive</h4>
+</div>
+</div>
+<!-- 9 -->
+<div class="portfolio-item-small group relative overflow-hidden border border-zinc-800">
+<img alt="Music Platform" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale hover:grayscale-0" data-alt="Music streaming app interface design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvbBJEPv2xuZOVRVVCz4qBemxfqSHjMuRsX8mm64rMl2d1G9KavmEqSX2yaxca-vYPNRjZa4Bu-l2j7Ry7ifVjxM0_q9xxPn9MZcNGF3d9OAL-GFPfFxURtWpJCs4A0KpFFwPGfTSt8eGsos-THHDRDtbqcfA2v9WPaIpfNjRW3_d1ebkFKk1YiwGtCGvb4lvmgg1uGsrT5he86uMQEDxVrZALJvr4Nr9i2115bgXkQs9dkfmrTGxE2rlmizEpVmnpXGvQqvdcq4Xc"/>
+<div class="absolute inset-0 bg-zinc-950/80 flex flex-col justify-end p-8 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+<span class="font-label-caps text-secondary-container text-xs mb-2">PRODUCT</span>
+<h4 class="font-headline-md text-white text-xl">Sonic Wave</h4>
+</div>
+</div>
+<!-- 10 -->
+<div class="portfolio-item-medium group relative overflow-hidden border border-zinc-800">
+<img alt="Corporate Rebrand" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale hover:grayscale-0" data-alt="Corporate office branding concept" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5ZN51t1spjp6LCzLRJ87qzHW7yrMOOO8UAb0jiIopbrzpjUUKGsbuMBFPoJhbHjrG6N61P4EcwSTQ5brGe_V5z8XysatMAUrzgI0cu4daN7bOxiSdo_uiBoHL5KQqc2ptKSlhiOXw0FUF6GYx2Uhpf_QAoxodvVuvhbDNTiQWH02P5VDP5vj3vdQXQTQ4bRzvI7JMOuWIWZAEu9bI-qtTLD3Rcxr1iXgMTMrpl51bD_tPY7QkBOnwPV5jvwaXNmk3sI5Fs7-uks9i"/>
+<div class="absolute inset-0 bg-zinc-950/80 flex flex-col justify-end p-8 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+<span class="font-label-caps text-secondary-container text-xs mb-2">STRATEGY</span>
+<h4 class="font-headline-md text-white text-xl">Global Nexus</h4>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Skills Section -->
+<section class="bg-surface-container-lowest py-section-padding reveal-on-scroll" id="skills">
+<div class="max-w-7xl mx-auto px-8 grid md:grid-cols-2 gap-stack-lg items-center">
+<div>
+<span class="font-label-caps text-secondary-container mb-stack-sm block">TECHNICAL STACK</span>
+<h2 class="font-headline-lg text-white mb-stack-md">Mastering the Tools.</h2>
+<p class="font-body-md text-zinc-500 mb-stack-lg">My workflow is built on efficiency and precision, utilizing industry-leading software and frameworks to deliver superior results.</p>
+</div>
+<div class="space-y-8">
+<!-- Progress Bar 1 -->
+<div class="group">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-caps text-white text-xs group-hover:text-secondary-container transition-colors">REACT / NEXT.JS</span>
+<span class="font-label-caps text-secondary-container text-xs">95%</span>
+</div>
+<div class="h-1 w-full bg-zinc-800">
+<div class="h-full bg-secondary-container shadow-[0_0_8px_rgba(254,203,0,0.4)] transition-all duration-1000 ease-out" style="width: 95%;"></div>
+</div>
+</div>
+<!-- Progress Bar 2 -->
+<div class="group">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-caps text-white text-xs group-hover:text-secondary-container transition-colors">FIGMA / UI DESIGN</span>
+<span class="font-label-caps text-secondary-container text-xs">90%</span>
+</div>
+<div class="h-1 w-full bg-zinc-800">
+<div class="h-full bg-secondary-container shadow-[0_0_8px_rgba(254,203,0,0.4)] transition-all duration-1000 ease-out" style="width: 90%;"></div>
+</div>
+</div>
+<!-- Progress Bar 3 -->
+<div class="group">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-caps text-white text-xs group-hover:text-secondary-container transition-colors">ADOBE CREATIVE SUITE</span>
+<span class="font-label-caps text-secondary-container text-xs">85%</span>
+</div>
+<div class="h-1 w-full bg-zinc-800">
+<div class="h-full bg-secondary-container shadow-[0_0_8px_rgba(254,203,0,0.4)] transition-all duration-1000 ease-out" style="width: 85%;"></div>
+</div>
+</div>
+<!-- Progress Bar 4 -->
+<div class="group">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-caps text-white text-xs group-hover:text-secondary-container transition-colors">NODE.JS / TYPESCRIPT</span>
+<span class="font-label-caps text-secondary-container text-xs">80%</span>
+</div>
+<div class="h-1 w-full bg-zinc-800">
+<div class="h-full bg-secondary-container shadow-[0_0_8px_rgba(254,203,0,0.4)] transition-all duration-1000 ease-out" style="width: 80%;"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Client Testimonials Section (15 Reviews) -->
+<section class="py-section-padding bg-zinc-950 reveal-on-scroll" id="testimonials">
+<div class="max-w-7xl mx-auto px-8">
+<div class="text-center mb-16">
+<span class="font-label-caps text-secondary-container mb-stack-sm block">CLIENT REVIEWS</span>
+<h2 class="font-headline-lg text-white">What Clients Say</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 testimonial-grid">
+<!-- 1 -->
+<div class="p-6 border border-zinc-800 bg-surface-container rounded hover:border-secondary-container transition-all">
+<div class="flex text-secondary-container mb-4">
+<span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4 italic">"Ikezue transformed our digital presence completely. Truly a professional."</p>
+<div class="text-xs font-label-caps text-white">Olumide Johnson • Lagos</div>
+</div>
+<!-- 2 -->
+<div class="p-6 border border-zinc-800 bg-surface-container rounded hover:border-secondary-container transition-all">
+<div class="flex text-secondary-container mb-4">
+<span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4 italic">"Technical precision combined with a great eye for design. Highly recommended."</p>
+<div class="text-xs font-label-caps text-white">Sarah Jenkins • London</div>
+</div>
+<!-- 3 -->
+<div class="p-6 border border-zinc-800 bg-surface-container rounded hover:border-secondary-container transition-all">
+<div class="flex text-secondary-container mb-4">
+<span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star_half</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4 italic">"The best creative developer I've worked with in years."</p>
+<div class="text-xs font-label-caps text-white">Michael Chen • New York</div>
+</div>
+<!-- 4 -->
+<div class="p-6 border border-zinc-800 bg-surface-container rounded hover:border-secondary-container transition-all">
+<div class="flex text-secondary-container mb-4">
+<span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4 italic">"Exceptional work on our mobile dashboard. Daniel is a genius."</p>
+<div class="text-xs font-label-caps text-white">Amaka Obi • Abuja</div>
+</div>
+<!-- 5 -->
+<div class="p-6 border border-zinc-800 bg-surface-container rounded hover:border-secondary-container transition-all">
+<div class="flex text-secondary-container mb-4">
+<span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4 italic">"Efficiency and quality in one package. Perfect results."</p>
+<div class="text-xs font-label-caps text-white">David Miller • San Francisco</div>
+</div>
+<!-- 6 -->
+<div class="p-6 border border-zinc-800 bg-surface-container rounded hover:border-secondary-container transition-all">
+<div class="flex text-secondary-container mb-4">
+<span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4 italic">"Daniel brought our vision to life with amazing detail."</p>
+<div class="text-xs font-label-caps text-white">Chioma Egwu • Enugu</div>
+</div>
+<!-- 7 -->
+<div class="p-6 border border-zinc-800 bg-surface-container rounded hover:border-secondary-container transition-all">
+<div class="flex text-secondary-container mb-4">
+<span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4 italic">"Top-tier talent. The project was delivered ahead of schedule."</p>
+<div class="text-xs font-label-caps text-white">Robert Hughes • Berlin</div>
+</div>
+<!-- 8 -->
+<div class="p-6 border border-zinc-800 bg-surface-container rounded hover:border-secondary-container transition-all">
+<div class="flex text-secondary-container mb-4">
+<span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4 italic">"Reliable, creative, and technically sound. A rare find."</p>
+<div class="text-xs font-label-caps text-white">Adekunle Balogun • Port Harcourt</div>
+</div>
+<!-- 9 -->
+<div class="p-6 border border-zinc-800 bg-surface-container rounded hover:border-secondary-container transition-all">
+<div class="flex text-secondary-container mb-4">
+<span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4 italic">"Fantastic branding work. It resonated perfectly with our audience."</p>
+<div class="text-xs font-label-caps text-white">Elena Petrova • Moscow</div>
+</div>
+<!-- 10 -->
+<div class="p-6 border border-zinc-800 bg-surface-container rounded hover:border-secondary-container transition-all">
+<div class="flex text-secondary-container mb-4">
+<span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4 italic">"Daniel is my go-to for anything related to web development."</p>
+<div class="text-xs font-label-caps text-white">Tunde Williams • Lagos</div>
+</div>
+<!-- 11 -->
+<div class="p-6 border border-zinc-800 bg-surface-container rounded hover:border-secondary-container transition-all">
+<div class="flex text-secondary-container mb-4">
+<span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4 italic">"His attention to detail is unmatched. Flawless execution."</p>
+<div class="text-xs font-label-caps text-white">Emily Watson • Sydney</div>
+</div>
+<!-- 12 -->
+<div class="p-6 border border-zinc-800 bg-surface-container rounded hover:border-secondary-container transition-all">
+<div class="flex text-secondary-container mb-4">
+<span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4 italic">"Great communicator and even better developer. 10/10."</p>
+<div class="text-xs font-label-caps text-white">Chidi Okafor • Onitsha</div>
+</div>
+<!-- 13 -->
+<div class="p-6 border border-zinc-800 bg-surface-container rounded hover:border-secondary-container transition-all">
+<div class="flex text-secondary-container mb-4">
+<span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4 italic">"The UI is buttery smooth. Daniel really knows his stuff."</p>
+<div class="text-xs font-label-caps text-white">James Thompson • Toronto</div>
+</div>
+<!-- 14 -->
+<div class="p-6 border border-zinc-800 bg-surface-container rounded hover:border-secondary-container transition-all">
+<div class="flex text-secondary-container mb-4">
+<span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4 italic">"An asset to any project. Creative and practical."</p>
+<div class="text-xs font-label-caps text-white">Yemi Osinbajo • Lagos</div>
+</div>
+<!-- 15 -->
+<div class="p-6 border border-zinc-800 bg-surface-container rounded hover:border-secondary-container transition-all">
+<div class="flex text-secondary-container mb-4">
+<span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span><span class="material-symbols-outlined text-sm">star</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4 italic">"Excellent experience. He delivered exactly what we needed."</p>
+<div class="text-xs font-label-caps text-white">Sofia Garcia • Madrid</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Experience/Resume Section -->
+<section class="py-section-padding reveal-on-scroll" id="experience">
+<div class="max-w-7xl mx-auto px-8">
+<div class="grid md:grid-cols-2 gap-16">
+<!-- Work Experience -->
+<div>
+<div class="flex items-center gap-4 mb-12">
+<span class="material-symbols-outlined text-secondary-container" data-icon="work">work</span>
+<h2 class="font-headline-md text-white">Work Experience</h2>
+</div>
+<div class="relative border-l border-zinc-800 pl-8 space-y-12">
+<div class="relative group">
+<div class="absolute -left-[37px] top-1.5 w-4 h-4 rounded-full bg-secondary-container border-4 border-background group-hover:scale-125 transition-transform"></div>
+<span class="font-label-caps text-xs text-secondary-container mb-1 block">2021 — PRESENT</span>
+<h4 class="font-headline-md text-white text-lg">Senior Creative Developer</h4>
+<p class="text-zinc-500 text-sm mb-2">Aether Digital Agency</p>
+<p class="font-body-md text-zinc-400">Leading the development of complex React-based dashboards and establishing design systems for enterprise clients.</p>
+</div>
+<div class="relative group">
+<div class="absolute -left-[37px] top-1.5 w-4 h-4 rounded-full bg-zinc-700 border-4 border-background group-hover:bg-secondary-container group-hover:scale-125 transition-transform"></div>
+<span class="font-label-caps text-xs text-secondary-container mb-1 block">2018 — 2021</span>
+<h4 class="font-headline-md text-white text-lg">Lead UI/UX Designer</h4>
+<p class="text-zinc-500 text-sm mb-2">Pixel Perfect Solutions</p>
+<p class="font-body-md text-zinc-400">Spearheaded visual identity rebranding and mobile app design for several Fortune 500 tech startups.</p>
+</div>
+</div>
+</div>
+<!-- Education -->
+<div>
+<div class="flex items-center gap-4 mb-12">
+<span class="material-symbols-outlined text-secondary-container" data-icon="school">school</span>
+<h2 class="font-headline-md text-white">Education</h2>
+</div>
+<div class="relative border-l border-zinc-800 pl-8 space-y-12">
+<div class="relative group">
+<div class="absolute -left-[37px] top-1.5 w-4 h-4 rounded-full bg-zinc-700 border-4 border-background group-hover:bg-secondary-container group-hover:scale-125 transition-transform"></div>
+<span class="font-label-caps text-xs text-secondary-container mb-1 block">2014 — 2018</span>
+<h4 class="font-headline-md text-white text-lg">B.Sc. Computer Science</h4>
+<p class="text-zinc-500 text-sm mb-2">Stanford University</p>
+<p class="font-body-md text-zinc-400">Specialized in Human-Computer Interaction and Software Engineering principles.</p>
+</div>
+<div class="relative group">
+<div class="absolute -left-[37px] top-1.5 w-4 h-4 rounded-full bg-zinc-700 border-4 border-background group-hover:bg-secondary-container group-hover:scale-125 transition-transform"></div>
+<span class="font-label-caps text-xs text-secondary-container mb-1 block">2012 — 2014</span>
+<h4 class="font-headline-md text-white text-lg">Fine Arts &amp; Visual Design</h4>
+<p class="text-zinc-500 text-sm mb-2">Academy of Art University</p>
+<p class="font-body-md text-zinc-400">Focused on traditional art techniques, typography, and color theory foundations.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="bg-surface-container-lowest py-section-padding border-t border-zinc-800 reveal-on-scroll" id="contact">
+<div class="max-w-7xl mx-auto px-8">
+<div class="grid md:grid-cols-2 gap-16">
+<div>
+<span class="font-label-caps text-secondary-container mb-stack-sm block">GET IN TOUCH</span>
+<h2 class="font-headline-lg text-white mb-stack-md">Let's build something extraordinary.</h2>
+<p class="font-body-lg text-zinc-500 mb-12">I'm currently available for freelance work and consulting. If you have a project that needs a touch of precision, let's talk.</p>
+<div class="space-y-6">
+<div class="flex items-center gap-4 group">
+<div class="w-12 h-12 bg-zinc-900 flex items-center justify-center border border-zinc-800 group-hover:border-secondary-container transition-colors">
+<span class="material-symbols-outlined text-secondary-container" data-icon="mail">mail</span>
+</div>
+<div>
+<p class="text-xs font-label-caps text-zinc-500">EMAIL</p>
+<p class="text-white">hello@ikezuedev.com</p>
+</div>
+</div>
+<div class="flex items-center gap-4 group">
+<div class="w-12 h-12 bg-zinc-900 flex items-center justify-center border border-zinc-800 group-hover:border-secondary-container transition-colors">
+<span class="material-symbols-outlined text-secondary-container" data-icon="location_on">location_on</span>
+</div>
+<div>
+<p class="text-xs font-label-caps text-zinc-500">LOCATION</p>
+<p class="text-white">Lagos, Nigeria / London, UK</p>
+</div>
+</div>
+</div>
+</div>
+<form class="bg-surface-container border border-zinc-800 p-8 space-y-6">
+<div class="grid grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-label-caps text-xs text-zinc-400">YOUR NAME</label>
+<input class="w-full bg-zinc-950 border border-zinc-800 focus:border-secondary-container focus:ring-0 text-white p-4 transition-colors" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-xs text-zinc-400">EMAIL ADDRESS</label>
+<input class="w-full bg-zinc-950 border border-zinc-800 focus:border-secondary-container focus:ring-0 text-white p-4 transition-colors" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-xs text-zinc-400">SUBJECT</label>
+<input class="w-full bg-zinc-950 border border-zinc-800 focus:border-secondary-container focus:ring-0 text-white p-4 transition-colors" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-xs text-zinc-400">MESSAGE</label>
+<textarea class="w-full bg-zinc-950 border border-zinc-800 focus:border-secondary-container focus:ring-0 text-white p-4 transition-colors" rows="4"></textarea>
+</div>
+<button class="w-full bg-secondary-container text-on-secondary-fixed py-4 font-label-caps hover:bg-yellow-400 transition-colors glow-gold">
+                        SEND MESSAGE
+                    </button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component COMPONENTS_4) -->
+<footer class="bg-zinc-950 border-t border-zinc-800 w-full font-inter text-sm text-zinc-500">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-8 py-12 max-w-7xl mx-auto gap-6">
+<div class="text-lg font-bold text-white">IKEZUE_DEV</div>
+<p>© 2024 Ikezue chibuike Daniel. Built with precision.</p>
+<div class="flex gap-stack-lg">
+<a class="text-zinc-500 hover:text-white transition-colors duration-200" href="#">LinkedIn</a>
+<a class="text-zinc-500 hover:text-white transition-colors duration-200" href="#">GitHub</a>
+<a class="text-zinc-500 hover:text-white transition-colors duration-200" href="#">Dribbble</a>
+<a class="text-zinc-500 hover:text-white transition-colors duration-200" href="#">Twitter</a>
+</div>
+</div>
+</footer>
+<script>
+    // Intersection Observer for animations
+    const observerOptions = {
+        threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+</script>
+</body></html>
